@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TO MY MEI 💗 — ขอโทษนะเหมย</title>
+<meta name="claude:search" content="A small romantic apology page in Thai for a girlfriend named Mei. A pastel pink and cream love letter opens from an envelope, followed by a tender message and a final question she can answer with two buttons. Dreamy, cute, with floating hearts, flowers and sparkles. Similar to a digital love letter or sorry card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffe0eb;--bg2:#fff1ea;--bg3:#fffaf5;
+  --ink:#7a2e4d;--soft:#a8607f;--pink:#ff7eaa;--pink2:#ffb3cd;
+  --card:#fffaf6;--line:#ffd0e0;--glow:rgba(255,126,170,.35);
+  --btn-ink:#fff;--shadow:rgba(214,92,140,.22);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#3a1830;--bg2:#2c1424;--bg3:#241020;
+    --ink:#ffe3ee;--soft:#e8b3c9;--pink:#ff8fb8;--pink2:#c2567f;
+    --card:#3f1f36;--line:#6b3459;--glow:rgba(255,143,184,.3);
+    --shadow:rgba(0,0,0,.4);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#3a1830;--bg2:#2c1424;--bg3:#241020;
+  --ink:#ffe3ee;--soft:#e8b3c9;--pink:#ff8fb8;--pink2:#c2567f;
+  --card:#3f1f36;--line:#6b3459;--glow:rgba(255,143,184,.3);
+  --shadow:rgba(0,0,0,.4);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;font-size:18px;line-height:1.8;
+  background:var(--bg3);
+  background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg1) 100%) fixed;
+  overflow-x:hidden;
+}
+h1,h2,.hand{font-family:'Mali','Sarabun',cursive;font-weight:700;margin:0}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 22px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#fx span,.burst{position:absolute;will-change:transform,opacity;user-select:none}
+.float{animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(-115vh) rotate(var(--r,40deg));opacity:0}}
+.pop{position:fixed;z-index:50;pointer-events:none;animation:pop 2.2s ease-out forwards}
+@keyframes pop{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.3) rotate(var(--r));opacity:0}}
+
+/* hero */
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.25;text-shadow:0 4px 24px var(--glow)}
+.hero .lead{font-size:clamp(1.1rem,3.6vw,1.45rem);color:var(--soft);margin:10px 0 0}
+.sorry{font-family:'Mali',cursive;font-size:clamp(2rem,8vw,3.4rem);color:var(--pink);margin:22px 0 34px;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn{
+  font:600 1.08rem 'Mali','Sarabun',sans-serif;color:var(--btn-ink);cursor:pointer;
+  border:0;border-radius:999px;padding:14px 30px;min-height:48px;
+  background:linear-gradient(135deg,#ff8fb8,#ff6b9d);
+  box-shadow:0 10px 26px var(--shadow),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--pink2);box-shadow:0 6px 18px var(--shadow)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tag{font-size:.95rem;color:var(--soft);margin-top:34px}
+
+/* letter */
+#letterSec{display:none}
+#letterSec.show{display:flex}
+.stage{width:min(560px,100%);position:relative}
+.env{position:relative;width:min(300px,80vw);height:200px;margin:0 auto;perspective:900px;transition:opacity .7s,transform .7s,height .7s .1s,margin .7s .1s}
+.env .back{position:absolute;inset:0;background:var(--pink2);border-radius:10px;box-shadow:0 18px 40px var(--shadow)}
+.env .front{position:absolute;inset:0;border-radius:10px;overflow:hidden;
+  background:linear-gradient(to top right,transparent 49.5%,#ffd0e0 50%) left/50% 100% no-repeat,
+             linear-gradient(to top left,transparent 49.5%,#ffc2d8 50%) right/50% 100% no-repeat;z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#ff9cc0;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:4}
+.env .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-70%);font-size:2rem;z-index:5;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.gone{opacity:0;transform:translateY(-30px) scale(.8);height:0;margin:0;pointer-events:none}
+.paper{
+  display:none;position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;
+  padding:34px 28px 30px;text-align:left;box-shadow:0 24px 60px var(--shadow);
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-position:0 20px;
+}
+.paper.show{display:block;animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{0%{transform:translateY(60px) scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.paper h2{font-size:1.5rem;color:var(--pink);margin-bottom:14px;text-align:center}
+.paper p{font-family:'Mali','Sarabun',sans-serif;font-size:1.08rem;line-height:36px;margin:0 0 36px;opacity:0;animation:fadein .9s forwards}
+.paper p:nth-of-type(1){animation-delay:.9s}.paper p:nth-of-type(2){animation-delay:2.2s}
+.paper p:nth-of-type(3){animation-delay:3.5s}.paper p:nth-of-type(4){animation-delay:4.8s}
+.paper p.sign{text-align:right;color:var(--pink);font-weight:700;margin:0;animation-delay:6.1s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* special */
+#special,#final{display:none}
+#special.show,#final.show{display:flex}
+#special h2{font-size:clamp(1.7rem,6vw,2.6rem);color:var(--soft);font-weight:600}
+#special .big{font-size:clamp(2rem,8vw,3.6rem);margin-top:14px;line-height:1.35;text-shadow:0 4px 24px var(--glow)}
+.flowers{font-size:2.2rem;margin-top:26px;display:flex;gap:14px;justify-content:center}
+.flowers span{display:inline-block;animation:sway 3s ease-in-out infinite}
+.flowers span:nth-child(2){animation-delay:.4s}.flowers span:nth-child(3){animation-delay:.8s}
+.flowers span:nth-child(4){animation-delay:1.2s}.flowers span:nth-child(5){animation-delay:1.6s}
+@keyframes sway{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-12px)}}
+
+/* final */
+#final h2{font-size:clamp(1.6rem,6vw,2.5rem);max-width:15em;line-height:1.5}
+.choices{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:30px}
+.answer{min-height:6.5em;margin-top:34px;font-family:'Mali',cursive;font-size:clamp(1.2rem,4.5vw,1.7rem);max-width:20em;color:var(--pink);line-height:1.6}
+.answer.in{animation:unfold .8s both}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s}
+.reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .paper p{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+
+<section class="hero" id="home">
+  <h1>ถึงเหมยคนเก่ง 💗</h1>
+  <p class="lead">วันนี้เค้ามีอะไรอยากบอก...</p>
+  <div class="sorry">เค้าขอโทษนะ</div>
+  <button class="btn" id="openBtn" type="button">กดเปิดอ่านข้อความจากเค้า 💌</button>
+  <p class="tag">TO MY MEI 💗 — ขอโทษนะเหมย</p>
+</section>
+
+<section id="letterSec">
+  <div class="stage">
+    <div class="env" id="env" aria-hidden="true">
+      <div class="back"></div><div class="front"></div><div class="flap"></div><div class="seal">💗</div>
+    </div>
+    <article class="paper" id="paper" aria-live="polite">
+      <h2>ถึงเหมย 🌸</h2>
+      <p>เหมย เค้ารู้ว่าตอนนี้เหมยอาจจะยังโกรธเค้าอยู่ เค้าอยากบอกว่าเค้าขอโทษจริง ๆ นะ</p>
+      <p>เค้าไม่ได้อยากให้เหมยเสียใจเลย และเค้ารู้ว่าบางสิ่งที่เค้าทำหรือพูดอาจทำให้เหมยรู้สึกไม่ดี</p>
+      <p>เค้าไม่อยากแก้ตัว แต่อยากรับฟังความรู้สึกของเหมย และจะพยายามปรับปรุงตัวให้ดีขึ้น</p>
+      <p>ขอบคุณที่อยู่ด้วยกันนะ เค้ายังแคร์ความรู้สึกของเหมยเสมอ</p>
+      <p class="sign">รักและขอโทษนะครับ ❤️</p>
+    </article>
+  </div>
+</section>
+
+<section id="special">
+  <div class="reveal">
+    <h2>เหมยรู้ไหม...</h2>
+    <div class="big hand">เหมยเป็นคนสำคัญของเค้านะ 💗</div>
+    <div class="flowers" aria-hidden="true"><span>🌸</span><span>🌷</span><span>🌼</span><span>🌷</span><span>🌸</span></div>
+  </div>
+</section>
+
+<section id="final">
+  <div class="reveal">
+    <h2>เหมยจะให้โอกาสเค้าแก้ตัวอีกครั้งได้ไหม 🥺</h2>
+    <div class="choices">
+      <button class="btn" id="yesBtn" type="button">ให้อภัยแล้ว 💗</button>
+      <button class="btn ghost" id="waitBtn" type="button">ขอเวลาหน่อยนะ</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fx = document.getElementById('fx');
+  var icons = ['💗','🌸','✨','⭐','💖','🌷','🤍','💕'];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function drift(){
+    if(reduce || document.hidden || fx.children.length > 22) return;
+    var s = document.createElement('span');
+    s.className = 'float';
+    s.textContent = icons[Math.floor(Math.random()*icons.length)];
+    s.style.left = rnd(2,96)+'vw';
+    s.style.bottom = '-40px';
+    s.style.fontSize = rnd(14,32)+'px';
+    s.style.setProperty('--r', rnd(-60,60)+'deg');
+    var d = rnd(9,17);
+    s.style.animationDuration = d+'s';
+    fx.appendChild(s);
+    setTimeout(function(){s.remove()}, d*1000);
+  }
+  setInterval(drift, 800);
+  for(var i=0;i<6;i++) setTimeout(drift, i*250);
+
+  function burst(list, n){
+    if(reduce) n = Math.min(n, 8);
+    for(var i=0;i<n;i++){
+      var p = document.createElement('div');
+      p.className = 'pop';
+      p.textContent = list[Math.floor(Math.random()*list.length)];
+      p.style.left = '50%'; p.style.top = '55%';
+      p.style.fontSize = rnd(20,44)+'px';
+      var a = rnd(0,Math.PI*2), dist = rnd(120,Math.min(window.innerWidth,520));
+      p.style.setProperty('--x', Math.cos(a)*dist+'px');
+      p.style.setProperty('--y', (Math.sin(a)*dist-80)+'px');
+      p.style.setProperty('--r', rnd(-90,90)+'deg');
+      document.body.appendChild(p);
+      (function(el){setTimeout(function(){el.remove()},2300)})(p);
+    }
+  }
+
+  var seenObs = null;
+  if('IntersectionObserver' in window){
+    seenObs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); seenObs.unobserve(e.target);} });
+    },{threshold:.25});
+  }
+  function watch(sec){
+    var r = sec.querySelector('.reveal');
+    if(!r) return;
+    if(seenObs) seenObs.observe(r); else r.classList.add('seen');
+  }
+
+  var opened = false;
+  document.getElementById('openBtn').addEventListener('click', function(){
+    if(opened) return; opened = true;
+    this.disabled = true;
+    var sec = document.getElementById('letterSec');
+    var env = document.getElementById('env');
+    var paper = document.getElementById('paper');
+    sec.classList.add('show');
+    sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    setTimeout(function(){ env.classList.add('open'); burst(['💗','✨','🌸'],10); }, 700);
+    setTimeout(function(){ env.classList.add('gone'); paper.classList.add('show'); }, 1800);
+    setTimeout(function(){
+      ['special','final'].forEach(function(id){
+        var s = document.getElementById(id); s.classList.add('show'); watch(s);
+      });
+    }, 2000);
+  });
+
+  var ans = document.getElementById('answer');
+  function say(text){
+    ans.classList.remove('in'); void ans.offsetWidth;
+    ans.textContent = text; ans.classList.add('in');
+  }
+  document.getElementById('yesBtn').addEventListener('click', function(){
+    say('ขอบคุณนะเหมย เค้าจะตั้งใจทำให้ดีขึ้น ❤️');
+    burst(['💗','🌸','💖','🌷','✨','💕','⭐'],44);
+    setTimeout(function(){burst(['💗','🌸','🌼','✨'],28)},700);
+  });
+  document.getElementById('waitBtn').addEventListener('click', function(){
+    say('ไม่เป็นไรเลย เค้าจะให้เวลาเหมยนะ ไม่อยากกดดันเหมย ❤️');
+    burst(['🤍','🌷'],6);
+  });
+})();
+</script>
+</body>
+</html>
